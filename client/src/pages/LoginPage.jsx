@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, LogIn, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { SantaIllustration, SnowmanIllustration } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -49,9 +49,12 @@ export default function LoginPage() {
             <Sparkles className="w-3.5 h-3.5" />
             North Pole Portal
           </div>
-          <div className="my-6 flex items-end justify-center gap-2">
-            <SantaIllustration className="w-28 h-28 animate-floatSlow" />
-            <SnowmanIllustration className="w-20 h-20" />
+          <div className="my-6 w-48 h-48 rounded-3xl overflow-hidden border-2 border-[#F8B229]/70 bg-[#FFF8E7] shadow-lg animate-floatSlow">
+            <img
+              src={CHRISTMAS_IMAGES.elfGift}
+              alt="Christmas elf holding a wrapped gift"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="space-y-2">
             <h2 className="font-display font-bold text-2xl">Welcome Back!</h2>

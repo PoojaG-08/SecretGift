@@ -16,9 +16,8 @@ import CountdownTimer from '../components/CountdownTimer';
 import LoadingSpinner from '../components/LoadingSpinner';
 import {
   CharacterAvatar,
-  GiftBoxIllustration,
-  SantaIllustration,
 } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 export default function MySecretSantaPage() {
   const { id } = useParams();
@@ -113,9 +112,12 @@ export default function MySecretSantaPage() {
           </div>
 
           <div className="md:col-span-5 bg-[#FFF8E7] text-[#0B3D2E] rounded-3xl p-5 border-2 border-[#F8B229] space-y-4 text-center">
-            <div className="flex justify-center items-end gap-2">
-              <SantaIllustration className="w-20 h-20 animate-floatSlow" />
-              <GiftBoxIllustration className="w-16 h-16" />
+            <div className="w-36 h-36 mx-auto rounded-3xl overflow-hidden border-2 border-[#F8B229]/60 bg-white shadow-sm animate-floatSlow">
+              <img
+                src={CHRISTMAS_IMAGES.elfGift}
+                alt="Christmas elf holding your secret gift"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#C62828] mb-2">

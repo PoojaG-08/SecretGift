@@ -21,9 +21,8 @@ import CountdownTimer from '../components/CountdownTimer';
 import LoadingSpinner from '../components/LoadingSpinner';
 import {
   CharacterAvatar,
-  ChristmasTreeIllustration,
-  GiftBoxIllustration,
 } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -261,9 +260,12 @@ export default function DashboardPage() {
 
         {groups.length === 0 ? (
           <div className="bg-white rounded-[2rem] border-2 border-dashed border-[#F8B229] p-10 text-center flex flex-col items-center">
-            <div className="flex items-center gap-3 mb-4">
-              <ChristmasTreeIllustration className="w-24 h-24" />
-              <GiftBoxIllustration className="w-20 h-20" />
+            <div className="w-52 h-44 rounded-3xl overflow-hidden border-2 border-[#F8B229]/60 bg-[#FFF8E7] shadow-md mb-5">
+              <img
+                src={CHRISTMAS_IMAGES.hero}
+                alt="Santa, reindeer, snowman, and Christmas tree"
+                className="w-full h-full object-cover"
+              />
             </div>
             <h3 className="font-display font-bold text-2xl text-[#0B3D2E] mb-2">
               No Gift Exchanges Yet!

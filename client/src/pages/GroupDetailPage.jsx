@@ -22,9 +22,8 @@ import CountdownTimer from '../components/CountdownTimer';
 import LoadingSpinner from '../components/LoadingSpinner';
 import {
   CharacterAvatar,
-  ChristmasTreeIllustration,
-  GiftBoxIllustration,
 } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 export default function GroupDetailPage() {
   const { id } = useParams();
@@ -373,9 +372,12 @@ export default function GroupDetailPage() {
 
         {/* Festive Tip Sidebar */}
         <div className="lg:col-span-4 bg-gradient-to-b from-[#0B3D2E] to-[#165B33] text-[#FFF8E7] rounded-[2rem] p-6 border-2 border-[#F8B229]/60 shadow-festive text-center space-y-4">
-          <div className="flex justify-center items-end gap-2">
-            <ChristmasTreeIllustration className="w-24 h-24" />
-            <GiftBoxIllustration className="w-16 h-16" locked={!group.isRevealed} />
+          <div className="w-40 h-40 mx-auto rounded-3xl overflow-hidden border-2 border-[#F8B229]/70 bg-[#FFF8E7] shadow-md">
+            <img
+              src={isAssigned ? CHRISTMAS_IMAGES.elfGift : CHRISTMAS_IMAGES.penguinGift}
+              alt={isAssigned ? 'Christmas elf with gift' : 'Christmas penguin inviting friends'}
+              className="w-full h-full object-cover"
+            />
           </div>
           <h3 className="font-display font-bold text-xl text-[#F8B229]">
             {isAssigned ? 'Matches Are Ready!' : 'Invite Your Crew!'}

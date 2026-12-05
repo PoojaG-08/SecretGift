@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { User, Mail, Lock, Eye, EyeOff, UserPlus, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { AVATAR_MAP, ReindeerIllustration, ElfIllustration } from '../components/ChristmasIllustrations';
+import { AVATAR_MAP } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -73,9 +74,12 @@ export default function RegisterPage() {
             <Sparkles className="w-3.5 h-3.5" />
             Join the Fun
           </div>
-          <div className="my-6 flex items-end justify-center gap-2">
-            <ReindeerIllustration className="w-24 h-24 animate-floatSlow" />
-            <ElfIllustration className="w-24 h-24" />
+          <div className="my-6 w-48 h-48 rounded-3xl overflow-hidden border-2 border-[#F8B229]/70 bg-[#FFF8E7] shadow-lg animate-floatSlow">
+            <img
+              src={CHRISTMAS_IMAGES.penguinGift}
+              alt="Festive Christmas penguin holding a candy cane and present"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="space-y-2">
             <h2 className="font-display font-bold text-2xl">Start Your Gift Exchange!</h2>

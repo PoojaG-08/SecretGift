@@ -8,11 +8,8 @@ import CountdownTimer from '../components/CountdownTimer';
 import LoadingSpinner from '../components/LoadingSpinner';
 import {
   CharacterAvatar,
-  ChristmasTreeIllustration,
-  GiftBoxIllustration,
-  PenguinIllustration,
-  ReindeerIllustration,
 } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 export default function FinalRevealPage() {
   const { id } = useParams();
@@ -72,8 +69,12 @@ export default function FinalRevealPage() {
             Locked Until Reveal Day
           </div>
 
-          <div className="flex justify-center">
-            <GiftBoxIllustration className="w-36 h-36 animate-floatSlow" locked />
+          <div className="w-56 h-56 mx-auto rounded-3xl overflow-hidden border-2 border-[#F8B229]/70 bg-[#FFF8E7] shadow-lg animate-floatSlow">
+            <img
+              src={CHRISTMAS_IMAGES.lockedGift}
+              alt="Locked mystery Secret Santa gift box"
+              className="w-full h-full object-cover"
+            />
           </div>
 
           <div className="space-y-2 max-w-md mx-auto">
@@ -145,10 +146,12 @@ export default function FinalRevealPage() {
             Christmas Grand Reveal
           </div>
 
-          <div className="flex justify-center items-end gap-3">
-            <ReindeerIllustration className="w-20 h-20 animate-floatSlow" />
-            <ChristmasTreeIllustration className="w-24 h-24" />
-            <PenguinIllustration className="w-20 h-20 animate-floatSlow" />
+          <div className="max-w-sm mx-auto rounded-3xl overflow-hidden border-2 border-[#F8B229] bg-[#FFF8E7] shadow-xl">
+            <img
+              src={CHRISTMAS_IMAGES.revealCelebration}
+              alt="Santa, reindeer, snowman, and elf celebrating the grand reveal"
+              className="w-full h-auto object-cover"
+            />
           </div>
 
           <h1 className="font-display font-bold text-3xl sm:text-5xl">

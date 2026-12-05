@@ -37,18 +37,48 @@ secretgift/
 ├── client/
 │   ├── src/
 │   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   │   ├── christmas-hero.jpg
+│   │   │   │   ├── elf-gift.jpg
+│   │   │   │   ├── locked-gift.jpg
+│   │   │   │   ├── penguin-gift.jpg
+│   │   │   │   ├── reveal-celebration.jpg
+│   │   │   │   └── wishlist-scene.jpg
+│   │   │   ├── christmasImages.js
+│   │   │   └── christmasTheme.js
 │   │   ├── components/
+│   │   │   ├── ChristmasIllustrations.jsx
+│   │   │   ├── CountdownTimer.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── LoadingSpinner.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   └── Snowfall.jsx
 │   │   ├── context/
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── ToastContext.jsx
 │   │   ├── layouts/
+│   │   │   └── MainLayout.jsx
 │   │   ├── pages/
+│   │   │   ├── DashboardPage.jsx
+│   │   │   ├── FinalRevealPage.jsx
+│   │   │   ├── GroupDetailPage.jsx
+│   │   │   ├── LandingPage.jsx
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── MySecretSantaPage.jsx
+│   │   │   ├── RegisterPage.jsx
+│   │   │   └── WishlistPage.jsx
 │   │   ├── services/
+│   │   │   └── api.js
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
+│   ├── .env.example
 │   ├── index.html
 │   ├── package.json
 │   ├── postcss.config.js
 │   ├── tailwind.config.js
+│   ├── vercel.json
 │   └── vite.config.js
 ├── server/
 │   ├── config/
@@ -81,6 +111,7 @@ secretgift/
 │   ├── package.json
 │   └── server.js
 ├── .gitignore
+├── render.yaml
 └── README.md
 ```
 

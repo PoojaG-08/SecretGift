@@ -14,14 +14,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import {
   HeroChristmasScene,
-  SantaIllustration,
-  ReindeerIllustration,
-  SnowmanIllustration,
-  ElfIllustration,
-  PenguinIllustration,
-  ChristmasTreeIllustration,
-  GiftBoxIllustration,
 } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 const STEPS = [
   {
@@ -29,28 +23,32 @@ const STEPS = [
     title: 'Create or Join a Group',
     desc: 'Set your gift budget and reveal date, then share your unique invite code with friends, family, or coworkers.',
     icon: Users,
-    character: <SantaIllustration className="w-16 h-16" />,
+    image: CHRISTMAS_IMAGES.penguinGift,
+    alt: 'Cute Christmas penguin holding a candy cane and present',
   },
   {
     step: '02',
     title: 'Build Your Wishlist',
     desc: 'Add gift ideas, helpful descriptions, and optional product links so your Secret Santa knows what brings you joy.',
     icon: Heart,
-    character: <ElfIllustration className="w-16 h-16" />,
+    image: CHRISTMAS_IMAGES.wishlistScene,
+    alt: 'Snowman and Christmas elf writing a holiday wishlist',
   },
   {
     step: '03',
     title: 'Secret Santa Draw',
     desc: 'With one click, our random matcher assigns everyone a secret recipient — never yourself, and completely private.',
     icon: KeyRound,
-    character: <ReindeerIllustration className="w-16 h-16" />,
+    image: CHRISTMAS_IMAGES.lockedGift,
+    alt: 'Mystery Secret Santa gift locked with a golden padlock',
   },
   {
     step: '04',
     title: 'Celebrate Reveal Day',
     desc: 'Watch the live countdown tick down. When Reveal Day arrives, unlock all giver-recipient pairs together!',
     icon: PartyPopper,
-    character: <PenguinIllustration className="w-16 h-16" />,
+    image: CHRISTMAS_IMAGES.revealCelebration,
+    alt: 'Santa, reindeer, snowman, and elf celebrating Reveal Day',
   },
 ];
 
@@ -197,7 +195,13 @@ export default function LandingPage() {
                   </span>
                   <item.icon className="w-5 h-5 text-[#C62828]" />
                 </div>
-                <div className="my-2">{item.character}</div>
+                <div className="w-full aspect-square max-w-[160px] rounded-2xl overflow-hidden border-2 border-[#F8B229]/50 bg-white shadow-sm my-2">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
                 <h3 className="font-display font-bold text-lg text-[#0B3D2E] mt-2 mb-2">
                   {item.title}
                 </h3>
@@ -245,10 +249,12 @@ export default function LandingPage() {
       {/* Festive Cast CTA Banner */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="bg-gradient-to-r from-[#C62828] via-[#B71C1C] to-[#165B33] rounded-[2rem] p-8 sm:p-10 text-white shadow-festive border-4 border-[#F8B229]/70 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-3">
-            <SnowmanIllustration className="w-20 h-20 shrink-0 animate-floatSlow" />
-            <ChristmasTreeIllustration className="w-20 h-20 shrink-0 hidden sm:block" />
-            <GiftBoxIllustration className="w-16 h-16 shrink-0 hidden sm:block" />
+          <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border-2 border-[#F8B229] bg-[#FFF8E7] shrink-0 shadow-lg animate-floatSlow">
+            <img
+              src={CHRISTMAS_IMAGES.elfGift}
+              alt="Cheerful Christmas elf holding a wrapped gift box"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="text-center md:text-left flex-1 space-y-2">
             <h2 className="font-display font-bold text-2xl sm:text-3xl">

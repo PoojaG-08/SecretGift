@@ -11,7 +11,7 @@ import {
 import { groupAPI, wishlistAPI } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import LoadingSpinner from '../components/LoadingSpinner';
-import { ElfIllustration, GiftBoxIllustration } from '../components/ChristmasIllustrations';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 const EMPTY_FORM = {
   title: '',
@@ -137,7 +137,13 @@ export default function WishlistPage() {
       {/* Header Banner */}
       <section className="bg-gradient-to-r from-[#C62828] to-[#165B33] text-white rounded-[2rem] p-6 sm:p-8 shadow-festive border-2 border-[#F8B229]/60 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4 text-center sm:text-left">
-          <ElfIllustration className="w-20 h-20 shrink-0 hidden sm:block animate-floatSlow" />
+          <div className="w-24 h-20 rounded-2xl overflow-hidden border-2 border-[#F8B229] bg-[#FFF8E7] shrink-0 hidden sm:block shadow-md">
+            <img
+              src={CHRISTMAS_IMAGES.wishlistScene}
+              alt="Snowman and elf writing a holiday wishlist"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FFD54F]">
               <Sparkles className="w-3.5 h-3.5" />
@@ -205,7 +211,13 @@ export default function WishlistPage() {
       {/* Wishlist Items Grid */}
       {filteredItems.length === 0 ? (
         <div className="bg-white rounded-[2rem] p-10 border-2 border-dashed border-[#F8B229] text-center space-y-4">
-          <GiftBoxIllustration className="w-24 h-24 mx-auto" />
+          <div className="w-56 h-44 mx-auto rounded-3xl overflow-hidden border-2 border-[#F8B229]/60 bg-[#FFF8E7] shadow-md">
+            <img
+              src={CHRISTMAS_IMAGES.wishlistScene}
+              alt="Snowman and elf creating a wishlist"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <h2 className="font-display font-bold text-2xl text-[#0B3D2E]">
             Your Wishlist Is Empty!
           </h2>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { CHRISTMAS_IMAGES } from '../assets/christmasImages';
 
 export function SantaIllustration({ className = 'w-24 h-24' }) {
   return (
@@ -296,19 +297,12 @@ export function HeroChristmasScene() {
       </div>
 
       {/* Main Character Gathering */}
-      <div className="grid grid-cols-3 items-end gap-2 pt-2 pb-4">
-        <div className="flex flex-col items-center animate-floatSlow" style={{ animationDelay: '0.3s' }}>
-          <ReindeerIllustration className="w-20 h-20 sm:w-24 sm:h-24" />
-          <SnowmanIllustration className="w-16 h-16 sm:w-20 sm:h-20 -mt-3" />
-        </div>
-        <div className="flex flex-col items-center">
-          <ChristmasTreeIllustration className="w-28 h-28 sm:w-32 sm:h-32" />
-          <SantaIllustration className="w-24 h-24 sm:w-28 sm:h-28 -mt-10 animate-floatSlow" />
-        </div>
-        <div className="flex flex-col items-center animate-floatSlow" style={{ animationDelay: '0.8s' }}>
-          <ElfIllustration className="w-20 h-20 sm:w-24 sm:h-24" />
-          <PenguinIllustration className="w-16 h-16 sm:w-20 sm:h-20 -mt-3" />
-        </div>
+      <div className="rounded-3xl overflow-hidden border-2 border-[#F8B229]/60 bg-[#FFF8E7] mb-4 shadow-md">
+        <img
+          src={CHRISTMAS_IMAGES.hero}
+          alt="Santa Claus, reindeer, snowman, stockings, and Christmas tree"
+          className="w-full h-auto object-cover max-h-[340px]"
+        />
       </div>
 
       {/* Snowy Hill & Gifts */}
